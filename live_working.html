@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" as="style"
+        href="https://fonts.googleapis.com/css2?display=swap&family=Poppins:wght@400;600;800&family=Inter:wght@400;600;800"
+        onload="this.rel='stylesheet'">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <style type="text/tailwindcss">
+    :root { --accent-red:#ef4444; --accent-yellow:#f59e0b; --accent-green:#22c55e; }
+    body { font-family: 'Poppins', sans-serif; }
+
+    .dot { @apply w-3 h-3 rounded-full inline-block; }
+    .tag {
+      @apply absolute px-3 py-1 rounded-lg text-xs font-semibold text-white bg-black/70 backdrop-blur;
+      box-shadow: 0 6px 18px rgba(0,0,0,.25);
+    }
+    /* thermal “heat” blobs (soft radial glows) */
+    .heat { position:absolute; width:220px; height:220px; pointer-events:none; mix-blend-mode:screen; filter: blur(6px) saturate(1.4); }
+    .heat.red    { background: radial-gradient(closest-side, rgba(239,68,68,.95), rgba(239,68,68,.35) 60%, transparent 70%); }
+    .heat.yellow { background: radial-gradient(closest-side, rgba(245,158,11,.95), rgba(245,158,11,.35) 60%, transparent 70%); }
+    .heat.green  { background: radial-gradient(closest-side, rgba(34,197,94,.85), rgba(34,197,94,.25) 60%, transparent 70%); }
+    /* toggle thermal */
+    .thermal-layer { @apply absolute inset-0 opacity-0 transition-opacity duration-300; }
+    .show-thermal .thermal-layer { @apply opacity-100; }
+    /* pulse rings for attention */
+    .ring-pulse::after{
+      content:""; position:absolute; inset:-8px; border-radius:9999px; border:2px solid rgba(255,255,255,.7);
+      animation:pulse 1.6s ease-out infinite;
+    }
+    @keyframes pulse { 0%{transform:scale(.8);opacity:.9} 100%{transform:scale(1.6);opacity:0} }
+  </style>
+</head>
+<body class="bg-white">
+<div class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-10 bg-white/90 backdrop-blur-sm shadow-sm">
+    <div class="flex items-center p-4">
+      <button class="text-slate-800"><span class="material-symbols-outlined">arrow_back_ios_new</span></button>
+      <h1 class="flex-1 text-center text-xl font-bold text-slate-900 pr-8">Live Telemetry</h1>
+    </div>
+  </header>
+
+  <main class="flex-1 p-4 space-y-6">
+
+    <!-- FPV FEED (MJPEG) with thermal overlay -->
+    <section id="fpv"
+      class="relative aspect-video w-full overflow-hidden rounded-2xl shadow-lg bg-slate-200 group">
+      
+      <!-- MJPEG live stream replaces the stock image -->
+      <img id="fpvStream"
+           alt="Live FPV Stream (MJPEG)"
+           class="absolute inset-0 w-full h-full object-cover select-none"
+           draggable="false" />
+      
+      <div class="absolute inset-0 bg-black/25"></div>
+
+      <!-- HUD: LIVE tag + toggle -->
+      <div class="absolute bottom-3 right-3 flex items-center gap-2">
+        <button id="thermalBtn"
+          class="px-3 py-1.5 rounded-full text-xs font-semibold text-white bg-black/60 hover:bg-black/75">
+          Toggle Thermal
+        </button>
+        <div class="flex items-center gap-2 rounded-full bg-red-600/90 text-white px-3 py-1">
+          <span class="material-symbols-outlined text-base">stream</span><span class="text-xs font-bold">LIVE</span>
+        </div>
+      </div>
+
+      <!-- Legend -->
+      <div class="absolute top-3 left-3 bg-black/60 text-white text-xs rounded-xl px-3 py-2 space-y-1">
+        <div class="flex items-center gap-2"><span class="dot" style="background:var(--accent-red)"></span> Critical (submerged)</div>
+        <div class="flex items-center gap-2"><span class="dot" style="background:var(--accent-yellow)"></span> At-risk (near waterline)</div>
+        <div class="flex items-center gap-2"><span class="dot" style="background:var(--accent-green)"></span> Safe (on high ground)</div>
+      </div>
+
+      <!-- Status tags (mock detections) -->
+      <div class="tag ring-pulse" style="left:17%; top:63%;">
+        <span class="dot" style="background:var(--accent-red)"></span>
+        <span class="ml-2">Group A · 3 people · SOS</span>
+      </div>
+      <div class="tag" style="left:58%; top:32%;">
+        <span class="dot" style="background:var(--accent-yellow)"></span>
+        <span class="ml-2">Rooftop · 1 person · rope req.</span>
+      </div>
+      <div class="tag" style="left:42%; top:75%;">
+        <span class="dot" style="background:var(--accent-green)"></span>
+        <span class="ml-2">Shelter · 6 people · safe</span>
+      </div>
+
+      <!-- THERMAL OVERLAY (soft blobs) -->
+      <div class="thermal-layer pointer-events-none">
+        <div class="heat red"    style="left:10%; top:54%;"></div>
+        <div class="heat yellow" style="left:56%; top:22%;"></div>
+        <div class="heat green"  style="left:38%; top:66%;"></div>
+      </div>
+    </section>
+
+    <!-- Flight Status -->
+    <section class="rounded-2xl bg-slate-50 p-4 shadow-sm">
+      <h2 class="mb-3 text-lg font-bold text-slate-900">Flight Status</h2>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-blue-500">
+            <span class="material-symbols-outlined">battery_std</span>
+          </div><div><p class="text-sm text-slate-500">Battery</p><p class="font-bold">85%</p></div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-blue-500">
+            <span class="material-symbols-outlined">flight_takeoff</span>
+          </div><div><p class="text-sm text-slate-500">Altitude</p><p class="font-bold">150 m</p></div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-blue-500">
+            <span class="material-symbols-outlined">speed</span>
+          </div><div><p class="text-sm text-slate-500">Speed</p><p class="font-bold">25 m/s</p></div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-blue-500">
+            <span class="material-symbols-outlined">timer</span>
+          </div><div><p class="text-sm text-slate-500">ETA</p><p class="font-bold">12 min</p></div>
+        </div>
+      </div>
+    </section>
+    
+    <section id="fpv"
+      class="relative aspect-video w-full overflow-hidden rounded-2xl shadow-lg bg-slate-200 group">
+      <!-- FPV image (Odisha flood aerial; GODL-India). Source below -->
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/1/1d/An_aerial_view_of_flood-affected_area_in_Balasore%2C_Odisha.jpg"
+        alt="FPV: Flooded settlement (Balasore, Odisha)"
+        class="absolute inset-0 w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-black/25"></div>
+
+      <!-- HUD: LIVE tag + toggle -->
+      <div class="absolute bottom-3 right-3 flex items-center gap-2">
+        <button id="thermalBtn"
+          class="px-3 py-1.5 rounded-full text-xs font-semibold text-white bg-black/60 hover:bg-black/75">
+          Toggle Thermal
+        </button>
+        <div class="flex items-center gap-2 rounded-full bg-red-600/90 text-white px-3 py-1">
+          <span class="material-symbols-outlined text-base">stream</span><span class="text-xs font-bold">LIVE</span>
+        </div>
+      </div>
+
+      <!-- Legend -->
+      <div class="absolute top-3 left-3 bg-black/60 text-white text-xs rounded-xl px-3 py-2 space-y-1">
+        <div class="flex items-center gap-2"><span class="dot" style="background:var(--accent-red)"></span> Critical (submerged)</div>
+        <div class="flex items-center gap-2"><span class="dot" style="background:var(--accent-yellow)"></span> At-risk (near waterline)</div>
+        <div class="flex items-center gap-2"><span class="dot" style="background:var(--accent-green)"></span> Safe (on high ground)</div>
+      </div>
+
+      <!-- Status tags (mock detections) -->
+      <!-- Positions are % of the container; adjust as you like -->
+      <div class="tag ring-pulse" style="left:17%; top:63%;">
+        <span class="dot" style="background:var(--accent-red)"></span>
+        <span class="ml-2">Group A · 3 people · SOS</span>
+      </div>
+
+      <div class="tag" style="left:58%; top:32%;">
+        <span class="dot" style="background:var(--accent-yellow)"></span>
+        <span class="ml-2">Rooftop · 1 person · rope req.</span>
+      </div>
+
+      <div class="tag" style="left:42%; top:75%;">
+        <span class="dot" style="background:var(--accent-green)"></span>
+        <span class="ml-2">Shelter · 6 people · safe</span>
+      </div>
+
+      <!-- THERMAL OVERLAY (soft blobs) -->
+      <div class="thermal-layer pointer-events-none">
+        <div class="heat red"    style="left:10%; top:54%;"></div>
+        <div class="heat yellow" style="left:56%; top:22%;"></div>
+        <div class="heat green"  style="left:38%; top:66%;"></div>
+      </div>
+    </section>
+    
+    <!-- Mission Analytics -->
+    <section class="rounded-2xl bg-slate-50 p-4 shadow-sm">
+      <h2 class="mb-3 text-lg font-bold text-slate-900">Mission Analytics</h2>
+      <div class="relative overflow-hidden rounded-xl">
+        <!-- Place drone_map_overlay.png in the same folder as this HTML -->
+        <img src="drone_map_overlay.png" alt="Drones over flood area map"
+             class="block w-full max-h-[360px] object-contain"/>
+      </div>
+      <p class="mt-2 text-xs text-slate-500">
+        *If your live feed is RTSP/RTMP, restream to MJPEG or HLS for browser playback.
+      </p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="sticky bottom-0 border-t border-slate-200 bg-white/85 pb-3 pt-2 backdrop-blur">
+    <nav class="flex justify-around">
+      <a class="flex flex-col items-center gap-1 text-slate-500" href="#"><span class="material-symbols-outlined">dashboard</span><p class="text-xs">Dashboard</p></a>
+      <a class="flex flex-col items-center gap-1 text-slate-500" href="#"><span class="material-symbols-outlined">map</span><p class="text-xs">Missions</p></a>
+      <a class="flex flex-col items-center gap-1 text-blue-600" href="#"><span class="material-symbols-outlined">videocam</span><p class="text-xs font-bold">Live</p></a>
+      <a class="flex flex-col items-center gap-1 text-slate-500" href="#"><span class="material-symbols-outlined">forum</span><p class="text-xs">Comms</p></a>
+      <a class="flex flex-col items-center gap-1 text-slate-500" href="#"><span class="material-symbols-outlined">settings</span><p class="text-xs">Settings</p></a>
+    </nav>
+  </footer>
+</div>
+
+<!-- Scripts -->
+<script>
+  // === MJPEG STREAM: set your camera endpoint here ===
+  // Examples:
+  //  - Android IP Webcam:  http://<phone-ip>:8080/video
+  //  - Generic cams:       http://<ip>:<port>/mjpeg or /video.mjpg
+  const MJPEG_URL = "http://192.168.1.50:8080/video"; // <-- CHANGE THIS
+
+  const img = document.getElementById('fpvStream');
+
+  function startStream() {
+    // cache-bust so the browser reopens the multipart connection
+    const sep = MJPEG_URL.includes('?') ? '&' : '?';
+    img.src = MJPEG_URL + sep + 'cb=' + Date.now();
+  }
+  img.addEventListener('error', () => {
+    // Try to reconnect after a short delay if the stream errors out
+    setTimeout(startStream, 2000);
+  });
+  // Some MJPEG servers close connections periodically; refresh every 60s:
+  setInterval(startStream, 60 * 1000);
+  startStream();
+
+  // Thermal toggle
+  document.getElementById('thermalBtn').addEventListener('click', () => {
+    document.getElementById('fpv').classList.toggle('show-thermal');
+  });
+</script>
+
+<!-- Notes:
+- If your MJPEG endpoint requires authentication or doesn't set CORS headers,
+  the browser may block it. Serve this page from the same origin as the stream
+  or proxy the stream through your backend.
+- For RTSP/RTMP sources, consider restreaming to HLS (m3u8) or WebRTC.
+-->
+</body>
+</html>

@@ -1,0 +1,138 @@
+<html><head>
+<link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Inter%3Awght%40400%3B500%3B700%3B900&amp;family=Poppins%3Awght%40400%3B500%3B700%3B900" onload="this.rel='stylesheet'" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<meta charset="utf-8"/>
+<title>Stitch Design</title>
+<link href="data:image/x-icon;base64," rel="icon" type="image/x-icon"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style type="text/tailwindcss">
+      :root {
+        --poppins: "Poppins", sans-serif;
+        --inter: "Inter", sans-serif;
+      }
+      body {
+        font-family: var(--poppins);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+    <style>
+    html, body {
+      zoom: 80%;   /* Shrinks the whole dashboard to fit into one screen */
+    }
+  </style>
+  </head>
+<body class="bg-white">
+<div class="relative flex size-full min-h-screen flex-col justify-between group/design-root overflow-x-hidden">
+<div class="flex flex-col">
+<header class="flex items-center justify-between p-4 pb-2">
+<div class="flex w-12 items-center justify-start">
+<button class="flex h-12 w-12 cursor-pointer items-center justify-center overflow-hidden rounded-full bg-slate-100 text-slate-800">
+<span class="material-symbols-outlined text-2xl"> menu </span>
+</button>
+</div>
+<h1 class="flex-1 text-center text-xl font-bold text-slate-900">Dashboard</h1>
+<div class="flex w-12 items-center justify-end">
+<button class="flex h-12 w-12 cursor-pointer items-center justify-center overflow-hidden rounded-full bg-slate-100 text-slate-800">
+<span class="material-symbols-outlined text-2xl"> notifications </span>
+</button>
+</div>
+</header>
+<div class="p-4">
+<div class="aspect-video w-full rounded-2xl bg-cover bg-center bg-no-repeat shadow-lg" style='background-image: url("drone_map_4k.png");'></div>
+</div>
+<h2 class="px-4 pb-2 pt-4 text-lg font-bold text-slate-900">Mission Summary</h2>
+<div class="flex overflow-x-auto px-4 pb-4 [-ms-scrollbar-style:none] [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<div class="flex w-full items-stretch gap-4">
+<div class="flex min-w-40 flex-1 flex-col items-center gap-3 rounded-2xl bg-slate-100 p-4">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-green-500 text-white">
+<span class="material-symbols-outlined text-2xl"> check_circle </span>
+</div>
+<div class="text-center">
+<p class="text-base font-semibold text-slate-900">Completed</p>
+<p class="text-3xl font-bold text-slate-800">12</p>
+</div>
+</div>
+<div class="flex min-w-40 flex-1 flex-col items-center gap-3 rounded-2xl bg-slate-100 p-4">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-blue-500 text-white">
+<span class="material-symbols-outlined text-2xl"> cached </span>
+</div>
+<div class="text-center">
+<p class="text-base font-semibold text-slate-900">In Progress</p>
+<p class="text-3xl font-bold text-slate-800">3</p>
+</div>
+</div>
+<div class="flex min-w-40 flex-1 flex-col items-center gap-3 rounded-2xl bg-slate-100 p-4">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-orange-500 text-white">
+<span class="material-symbols-outlined text-2xl"> pending </span>
+</div>
+<div class="text-center">
+<p class="text-base font-semibold text-slate-900">Pending</p>
+<p class="text-3xl font-bold text-slate-800">5</p>
+</div>
+</div>
+</div>
+</div>
+<h2 class="px-4 pb-2 pt-4 text-lg font-bold text-slate-900">Alerts</h2>
+<div class="flex flex-col gap-2 px-4">
+<div class="flex items-center gap-4 rounded-xl bg-red-50 p-3">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-red-100 text-red-500">
+<span class="material-symbols-outlined text-2xl"> battery_alert </span>
+</div>
+<div class="flex flex-col">
+<p class="text-base font-semibold text-red-700">Low Battery</p>
+<p class="text-sm text-slate-600">Drone 123 requires immediate attention.</p>
+</div>
+</div>
+<div class="flex items-center gap-4 rounded-xl bg-orange-50 p-3">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-orange-100 text-orange-500">
+<span class="material-symbols-outlined text-2xl"> wifi_off </span>
+</div>
+<div class="flex flex-col">
+<p class="text-base font-semibold text-orange-700">Lost Communication</p>
+<p class="text-sm text-slate-600">Drone 456 is currently offline.</p>
+</div>
+</div>
+<div class="flex items-center gap-4 rounded-xl bg-blue-50 p-3">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-500">
+<span class="material-symbols-outlined text-2xl"> cloudy </span>
+</div>
+<div class="flex flex-col">
+<p class="text-base font-semibold text-blue-700">Weather Alert</p>
+<p class="text-sm text-slate-600">Adverse conditions reported in Odisha.</p>
+</div>
+</div>
+</div>
+</div>
+<footer class="mt-4 border-t border-slate-200 bg-white px-4 pb-3 pt-2">
+<div class="flex justify-around">
+<a class="flex flex-1 flex-col items-center gap-1 text-blue-600" href="#">
+<span class="material-symbols-outlined text-2xl"> home </span>
+<p class="text-xs font-medium">Dashboard</p>
+</a>
+<a class="flex flex-1 flex-col items-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined text-2xl"> map </span>
+<p class="text-xs font-medium">Missions</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center">
+<div class="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-blue-600 text-white shadow-lg">
+<span class="material-symbols-outlined text-4xl"> add </span>
+</div>
+</a>
+<a class="flex flex-1 flex-col items-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined text-2xl"> bar_chart </span>
+<p class="text-xs font-medium">Analytics</p>
+</a>
+<a class="flex flex-1 flex-col items-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined text-2xl"> settings </span>
+<p class="text-xs font-medium">Settings</p>
+</a>
+</div>
+</footer>
+</div>
+
+</body></html>

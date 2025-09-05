@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <style>
+    :root{
+      /* brand palette (optional if you want to reuse) */
+      --primary-700:#0369a1;
+      --primary-800:#075985;
+    }
+    body{font-family:'Poppins','Inter',sans-serif; min-height:100dvh;}
+    /* Material Symbols weight tweak (looks nicer) */
+    .material-symbols-outlined{
+      font-variation-settings:
+        'FILL' 0,
+        'wght' 500,
+        'GRAD' 0,
+        'opsz' 24;
+    }
+  </style>
+  <title>AeroAid · Sign in</title>
+</head>
+<body class="bg-white">
+  <div class="relative mx-auto flex min-h-screen max-w-sm flex-col justify-between">
+    <div class="flex-1 bg-white p-6">
+      <!-- Header -->
+      <header class="flex items-center justify-center pt-8 pb-10">
+        <div class="flex items-center gap-3">
+          <!-- Logo -->
+          <svg viewBox="0 0 120 96" class="h-16 w-16" role="img" aria-label="AeroAid logo">
+            <!-- LEFT: notebook/panel -->
+            <rect x="14" y="20" width="26" height="56" rx="8" fill="#0b73da"></rect>
+            <rect x="21" y="36" width="14" height="4" rx="2" fill="#ffffff" opacity="0.95"></rect>
+            <rect x="21" y="46" width="14" height="4" rx="2" fill="#ffffff" opacity="0.95"></rect>
+            <!-- RIGHT: drone mark -->
+            <rect x="66" y="26" width="20" height="4" rx="2" fill="#0b73da"></rect>
+            <rect x="98" y="26" width="20" height="4" rx="2" fill="#0b73da"></rect>
+            <rect x="70" y="34" width="12" height="6" rx="2" fill="#0b73da"></rect>
+            <rect x="98" y="34" width="12" height="6" rx="2" fill="#0b73da"></rect>
+            <rect x="82" y="42" width="16" height="12" rx="3" fill="#0b73da"></rect>
+            <rect x="84" y="56" width="4"  height="10" rx="2" fill="#0b73da"></rect>
+            <rect x="92" y="56" width="4"  height="10" rx="2" fill="#0b73da"></rect>
+            <rect x="44" y="74" width="40" height="6" rx="3" fill="#0b73da"></rect>
+          </svg>
+          <h1 class="text-2xl font-bold text-slate-900">AeroAid</h1>
+        </div>
+      </header>
+
+      <!-- Main -->
+      <main class="flex flex-col gap-8">
+        <div class="text-center">
+          <h2 class="text-3xl font-bold text-slate-900">Welcome Back</h2>
+          <p class="mt-2 text-slate-500">Select your role and verify OTP to continue.</p>
+        </div>
+
+        <!-- Sign-in form -->
+        <form id="signinForm" novalidate class="flex flex-col gap-6">
+          <!-- Role selection -->
+          <fieldset class="grid grid-cols-2 gap-4" aria-labelledby="role_label">
+            <legend id="role_label" class="sr-only">Choose your role</legend>
+
+            <!-- Coordinator -->
+            <label
+              for="role_coordinator"
+              class="group relative flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-slate-200 bg-slate-50 py-6 text-center transition-all has-[:checked]:border-sky-600 has-[:checked]:bg-sky-50 focus-within:ring-2 focus-within:ring-sky-500"
+            >
+              <input
+                id="role_coordinator"
+                type="radio"
+                name="role"
+                value="coordinator"
+                class="absolute h-full w-full opacity-0"
+                checked
+                required
+              />
+              <div class="mb-3 rounded-full bg-white p-3 shadow-sm transition-all group-has-[:checked]:bg-sky-600 group-has-[:checked]:text-white">
+                <span class="material-symbols-outlined" aria-hidden="true">supervisor_account</span>
+              </div>
+              <span class="font-semibold text-slate-700 transition-all group-has-[:checked]:text-sky-800">Coordinator</span>
+            </label>
+
+            <!-- Field Responder -->
+            <label
+              for="role_responder"
+              class="group relative flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-slate-200 bg-slate-50 py-6 text-center transition-all has-[:checked]:border-sky-600 has-[:checked]:bg-sky-50 focus-within:ring-2 focus-within:ring-sky-500"
+            >
+              <input
+                id="role_responder"
+                type="radio"
+                name="role"
+                value="responder"
+                class="absolute h-full w-full opacity-0"
+                required
+              />
+              <div class="mb-3 rounded-full bg-white p-3 shadow-sm transition-all group-has-[:checked]:bg-sky-600 group-has-[:checked]:text-white">
+                <span class="material-symbols-outlined" aria-hidden="true">medical_services</span>
+              </div>
+              <span class="font-semibold text-slate-700 transition-all group-has-[:checked]:text-sky-800">Field Responder</span>
+            </label>
+          </fieldset>
+
+          <!-- Divider -->
+          <div class="relative">
+            <div aria-hidden="true" class="absolute inset-0 flex items-center">
+              <div class="w-full border-t border-slate-200"></div>
+            </div>
+            <div class="relative flex justify-center">
+              <span class="bg-white px-2 text-sm text-slate-500">or</span>
+            </div>
+          </div>
+
+          <!-- OTP -->
+          <div class="flex flex-col gap-2">
+            <label for="otp" class="text-sm font-medium text-slate-700">One-Time Password</label>
+            <div class="relative">
+              <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 material-symbols-outlined" aria-hidden="true">sms</span>
+              <input
+                id="otp"
+                name="otp"
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                pattern="\\d{6}"
+                maxlength="6"
+                placeholder="Enter 6-digit OTP"
+                class="form-input w-full rounded-lg border-slate-200 bg-slate-50 py-3 pl-12 pr-3 text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:ring-sky-500"
+                required
+              />
+            </div>
+            <p id="otpHelp" class="hidden text-sm text-rose-600">Enter a valid 6-digit code.</p>
+          </div>
+
+          <!-- Verify -->
+          <button
+            id="verifyBtn"
+            type="submit"
+            class="flex w-full items-center justify-center gap-2 rounded-lg bg-sky-700 py-3 text-white transition-colors hover:bg-sky-800 disabled:cursor-not-allowed disabled:opacity-50"
+            disabled
+          >
+            <span class="font-semibold">Verify OTP</span>
+          </button>
+
+          <!-- Biometrics -->
+          <button
+            id="bioBtn"
+            type="button"
+            class="flex w-full items-center justify-center gap-3 rounded-lg border border-slate-200 bg-slate-50 py-3 text-slate-700 transition-colors hover:bg-slate-100"
+          >
+            <span class="material-symbols-outlined text-amber-500" aria-hidden="true">fingerprint</span>
+            <span class="font-semibold">Login with Biometrics</span>
+          </button>
+
+          <!-- Feedback line -->
+          <p id="status" class="hidden rounded-lg bg-slate-50 px-3 py-2 text-sm"></p>
+        </form>
+      </main>
+    </div>
+
+    <!-- Footer Nav -->
+    <footer class="w-full">
+      <nav class="flex justify-around border-t border-slate-200 bg-white p-2" aria-label="Primary">
+        <a class="flex flex-1 flex-col items-center justify-center gap-1 rounded-lg bg-sky-50 p-2 text-sky-700" href="#" aria-current="page">
+          <span class="material-symbols-outlined" aria-hidden="true">home</span>
+          <span class="text-xs font-medium">Home</span>
+        </a>
+        <a class="flex flex-1 flex-col items-center justify-center gap-1 rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100" href="#">
+          <span class="material-symbols-outlined" aria-hidden="true">map</span>
+          <span class="text-xs font-medium">Map</span>
+        </a>
+        <a class="flex flex-1 flex-col items-center justify-center gap-1 rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100" href="#">
+          <span class="material-symbols-outlined" aria-hidden="true">campaign</span>
+          <span class="text-xs font-medium">Alerts</span>
+        </a>
+        <a class="flex flex-1 flex-col items-center justify-center gap-1 rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100" href="#">
+          <span class="material-symbols-outlined" aria-hidden="true">inventory_2</span>
+          <span class="text-xs font-medium">Supplies</span>
+        </a>
+        <a class="flex flex-1 flex-col items-center justify-center gap-1 rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100" href="#">
+          <span class="material-symbols-outlined" aria-hidden="true">settings</span>
+          <span class="text-xs font-medium">Settings</span>
+        </a>
+      </nav>
+    </footer>
+  </div>
+
+  <script>
+    // Utilities
+    const otpInput = document.getElementById('otp');
+    const verifyBtn = document.getElementById('verifyBtn');
+    const statusEl = document.getElementById('status');
+    const otpHelp = document.getElementById('otpHelp');
+    const bioBtn = document.getElementById('bioBtn');
+    const form = document.getElementById('signinForm');
+
+    // Keep only digits, cap at 6, enable button accordingly
+    otpInput.addEventListener('input', () => {
+      const digitsOnly = otpInput.value.replace(/\D/g, '').slice(0, 6);
+      if (otpInput.value !== digitsOnly) otpInput.value = digitsOnly;
+
+      const valid = /^\d{6}$/.test(otpInput.value);
+      verifyBtn.disabled = !valid;
+      otpHelp.classList.toggle('hidden', valid);
+    });
+
+    // Simple submit handler (replace with real API call)
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const role = (new FormData(form)).get('role');
+      const otp = otpInput.value;
+
+      const valid = /^\d{6}$/.test(otp);
+      if (!valid) {
+        otpHelp.classList.remove('hidden');
+        otpInput.focus();
+        return;
+      }
+
+      statusEl.textContent = `Verifying OTP for ${role}… (demo)`;
+      statusEl.className = 'rounded-lg bg-blue-50 px-3 py-2 text-sm text-blue-700';
+      statusEl.classList.remove('hidden');
+
+      // Fake "success" feedback
+      setTimeout(() => {
+        statusEl.textContent = 'OTP verified! Redirecting… (demo)';
+        statusEl.className = 'rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700';
+      }, 800);
+    });
+
+    // Basic platform authenticator capability check (WebAuthn)
+    bioBtn.addEventListener('click', async () => {
+      if (!window.PublicKeyCredential) {
+        statusEl.textContent = 'Biometrics not supported on this browser/device.';
+        statusEl.className = 'rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700';
+        statusEl.classList.remove('hidden');
+        return;
+      }
+      // Demo only — integrate real WebAuthn flows server-side for production.
+      statusEl.textContent = 'Biometric prompt would appear here (demo).';
+      statusEl.className = 'rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-700';
+      statusEl.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>
